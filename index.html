@@ -3182,6 +3182,99 @@
                 renderWelcomeScreen();
             }
         });
-    </script>
-</body>
+    </script> 
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC7FXxZKDMb8pSSb8H-t_SW3tw0lo4dewc",
+            authDomain: "registro-primaria-9c523.firebaseapp.com",
+            projectId: "registro-primaria-9c523",
+            storageBucket: "registro-primaria-9c523.firebasestorage.app",
+            messagingSenderId: "522058899457",
+            appId: "1:522058899457:web:05e5bef374f1f85606e000",
+            measurementId: "G-WCN0R3DEDR"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        let cloudDocRef = null;
+        let applyingRemote = false;
+
+        const btnLogin = document.createElement("button");
+        btnLogin.textContent = "Nube Google: Conectar";
+        btnLogin.style.cssText = "position:fixed;bottom:14px;right:14px;z-index:9999;background:#1e3a8a;color:#fff;padding:8px 14px;border-radius:9999px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.2);cursor:pointer;border:none;";
+        document.body.appendChild(btnLogin);
+
+        btnLogin.onclick = async () => {
+            if (!auth.currentUser) {
+                await signInWithPopup(auth, provider);
+            } else if (cloudDocRef) {
+                await pushLocalToCloud();
+            }
+        };
+
+        function snapshotLocalStorage() {
+            const dump = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.includes("artes_plasticas")) {
+                    dump[k] = localStorage.getItem(k);
+                }
+            }
+            return dump;
+        }
+
+        function applyCloudToLocalStorage(data) {
+            if (!data || typeof data !== "object") return;
+            applyingRemote = true;
+            try {
+                Object.keys(data).forEach((k) => {
+                    if (k.includes("artes_plasticas")) {
+                        localStorage.setItem(k, data[k]);
+                    }
+                });
+            } finally {
+                applyingRemote = false;
+            }
+        }
+
+        async function pushLocalToCloud() {
+            if (!cloudDocRef || applyingRemote) return;
+            const dump = snapshotLocalStorage();
+            if (Object.keys(dump).length > 0) {
+                await setDoc(cloudDocRef, { storage: dump, updatedAt: Date.now() }, { merge: true });
+            }
+        }
+
+        const origSetItem = localStorage.setItem.bind(localStorage);
+        localStorage.setItem = function(key, value) {
+            origSetItem(key, value);
+            if (!applyingRemote && key && key.includes("artes_plasticas")) {
+                pushLocalToCloud();
+            }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                btnLogin.textContent = "Nube activa: " + user.email;
+                cloudDocRef = doc(db, "registros_artes_plasticas", user.uid);
+                pushLocalToCloud();
+                onSnapshot(cloudDocRef, (snap) => {
+                    if (snap.exists() && snap.data().storage) {
+                        applyCloudToLocalStorage(snap.data().storage);
+                    }
+                });
+            } else {
+                btnLogin.textContent = "Nube Google: Conectar";
+                cloudDocRef = null;
+            }
+        });
+        <script>
+    </body>
 </html>
