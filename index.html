@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#1e3a8a">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Registro de Calificaciones — Artes Plásticas (1.º a 6.º)</title>
+    <title>Registro de Calificaciones — Primaria (1.º a 6.º)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,12 +36,14 @@
         }
     </script>
     <style>
+        /* Estilos base y mejoras táctiles para Android y PC */
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f1f5f9;
             color: #0f172a;
             -webkit-tap-highlight-color: transparent;
         }
+        /* Ocultar barras de desplazamiento en contenedores horizontales manteniendo scroll */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -49,10 +51,12 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        /* Inputs numéricos limpios */
         input[type="number"]::-webkit-inner-spin-button,
         input[type="number"]::-webkit-outer-spin-button {
             opacity: 1;
         }
+        /* Animación suave para notificaciones */
         @keyframes slideUp {
             from { transform: translateY(100%); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
@@ -61,30 +65,36 @@
             animation: slideUp 0.25s ease-out forwards;
         }
 
+        /* Estilos exclusivos de impresión para la Boleta / Reporte Individual */
         @media print {
             body {
                 background: #ffffff !important;
                 color: #000000 !important;
                 overflow: visible !important;
             }
+
             nav,
             button,
             .no-print {
                 display: none !important;
             }
+
             table {
                 width: 100% !important;
                 border-collapse: collapse !important;
             }
+
             body.printing-report #studentReportModal ~ *,
             body.printing-report header,
             body.printing-report nav {
                 display: none !important;
             }
+
             #studentReportPrintArea,
             #studentReportPrintArea * {
                 visibility: visible !important;
             }
+
             #studentReportModal {
                 position: absolute !important;
                 inset: 0 !important;
@@ -92,6 +102,7 @@
                 padding: 0 !important;
                 overflow: visible !important;
             }
+
             #studentReportModalCard {
                 box-shadow: none !important;
                 border: none !important;
@@ -106,22 +117,24 @@
     <!-- VISTA 1: PANTALLA INICIAL DE BIENVENIDA Y SELECCIÓN DE INSTITUCIÓN    -->
     <!-- ===================================================================== -->
     <div id="welcomeScreen" class="min-h-screen flex flex-col bg-slate-100">
+        <!-- Banner Superior de Bienvenida -->
         <div class="bg-gradient-to-br from-brand-950 via-brand-900 to-brand-700 text-white shadow-xl">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div class="space-y-2.5 max-w-2xl">
                         <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-1 rounded-full text-xs font-semibold text-amber-300">
                             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                            Hola inicio de Evaluación.
+                            Bienvenido al sistema de Evaluación.
                         </div>
                         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
-                            Registro de Calificación — Artes Plásticas
+                            Registro de Calificación
                         </h1>
                         <p class="text-sm sm:text-base text-blue-100 leading-relaxed">
                             Selecciona la institución educativa en la que vas a trabajar. Recuerde tener activo el botón de la nube con su cuenta para no perder datos.
                         </p>
                     </div>
 
+                    <!-- Acciones Globales de Respaldo -->
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                         <button onclick="exportFullBackupJSON()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 active:bg-white/30 border border-white/20 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl backdrop-blur-xs transition">
                             <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -141,6 +154,7 @@
             </div>
         </div>
 
+        <!-- Contenido de Selección de Instituciones -->
         <div class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -155,8 +169,12 @@
                 </button>
             </div>
 
-            <div id="institutionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <!-- Grid de Tarjetas de Instituciones -->
+            <div id="institutionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Renderizado dinámicamente por JS -->
+            </div>
 
+            <!-- Nota informativa de uso offline/móvil -->
             <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-600">
                 <div class="flex items-start gap-3">
                     <div class="bg-brand-50 text-brand-700 p-2 rounded-xl shrink-0">
@@ -166,7 +184,7 @@
                     </div>
                     <div>
                         <p class="font-bold text-slate-800 text-sm">Almacenamiento de los datos</p>
-                        <p class="mt-0.5">Todos los cambios se guardan automáticamente en este dispositivo. Usa el botón <strong>Respaldo Total (.JSON)</strong> si deseas transferir tus instituciones entre tu computadora y tu teléfono Android. Además puede acceder al almacenamiento de la nube mediante cuenta <strong>gmail</strong>.</p>
+                        <p class="mt-0.5">Todos los cambios se guardan automáticamente en este dispositivo. Usa el botón <strong>Respaldo Total (.JSON)</strong> si deseas transferir tus instituciones entre tu computadora y tu teléfono Android. Además puede acceder al almacenamiendo de la nube mediante cuenta <strong>gmail</strong>.</p>
                     </div>
                 </div>
             </div>
@@ -178,8 +196,10 @@
     <!-- ===================================================================== -->
     <div id="workspaceScreen" class="hidden min-h-screen flex flex-col pb-20 md:pb-6">
 
+        <!-- ENCABEZADO SUPERIOR E INSTITUCIONAL -->
         <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white shadow-lg sticky top-0 z-30">
             <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+                <!-- Fila 1: Título de Institución Activa, Estado de guardado y Botones -->
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="bg-white/15 p-2 rounded-xl backdrop-blur-xs shrink-0">
@@ -191,7 +211,7 @@
                             <div class="flex items-center gap-2">
                                 <h1 id="headerSchoolTitle" class="text-sm sm:text-lg font-bold tracking-tight truncate">Centro Educativo Primaria</h1>
                             </div>
-                            <p id="headerSubtitle" class="text-[11px] sm:text-xs text-blue-100 truncate">Docente • Artes Plásticas (2026)</p>
+                            <p id="headerSubtitle" class="text-[11px] sm:text-xs text-blue-100 truncate">Docente • Asignatura (2026)</p>
                         </div>
                     </div>
 
@@ -214,8 +234,9 @@
                     </div>
                 </div>
 
-                <!-- Fila 2: Selectores Rápidos de Contexto -->
+                <!-- Fila 2: Selectores Rápidos de Contexto (Nivel, Sección, Periodo) -->
                 <div class="mt-3 pt-2.5 border-t border-white/15 grid grid-cols-12 gap-2 items-center">
+                    <!-- Selector de Nivel (1.º a 6.º) -->
                     <div class="col-span-4 sm:col-span-3">
                         <label for="gradeSelect" class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold mb-0.5">Nivel</label>
                         <select id="gradeSelect" onchange="handleGradeChange(this.value)" class="w-full bg-white text-slate-900 font-bold text-sm rounded-xl px-2.5 py-2 shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
@@ -228,6 +249,7 @@
                         </select>
                     </div>
 
+                    <!-- Selector de Sección + Botón Nueva Sección -->
                     <div class="col-span-4 sm:col-span-4 flex items-end gap-1.5">
                         <div class="flex-1 min-w-0">
                             <label for="sectionSelect" class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold mb-0.5">Sección</label>
@@ -241,6 +263,7 @@
                         </button>
                     </div>
 
+                    <!-- Selector de Periodo -->
                     <div class="col-span-4 sm:col-span-3">
                         <label for="periodSelect" class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold mb-0.5">Periodo</label>
                         <select id="periodSelect" onchange="handlePeriodChange(this.value)" class="w-full bg-white text-slate-900 font-bold text-sm rounded-xl px-2.5 py-2 shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
@@ -249,6 +272,7 @@
                         </select>
                     </div>
 
+                    <!-- Resumen rápido de Estudiantes en el grupo (Visible en PC) -->
                     <div class="hidden sm:flex sm:col-span-2 flex-col items-end justify-end">
                         <span class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Matrícula</span>
                         <span id="studentCountBadge" class="text-sm font-extrabold bg-white/15 px-3 py-1.5 rounded-xl mt-0.5">0 est.</span>
@@ -268,8 +292,8 @@
                     <button onclick="switchTab('dailywork')" data-tab="dailywork" class="nav-tab-desktop flex items-center gap-2 px-3.5 py-3 text-sm font-semibold border-b-2 transition shrink-0">
                         <span>3. Cotidiano (60%)</span>
                     </button>
-                    <button onclick="switchTab('tasks_exam')" data-tab="tasks_exam" class="nav-tab-desktop flex items-center gap-2 px-3.5 py-3 text-sm font-semibold border-b-2 transition shrink-0">
-                        <span>4. Tareas (10%) y Proyecto (25%)</span>
+                    <button id="desktopTab4Btn" onclick="switchTab('tasks_exam')" data-tab="tasks_exam" class="nav-tab-desktop flex items-center gap-2 px-3.5 py-3 text-sm font-semibold border-b-2 transition shrink-0">
+                        <span>4. Tareas(10%) y Prueba (25%)</span>
                     </button>
                     <button onclick="switchTab('logbook')" data-tab="logbook" class="nav-tab-desktop flex items-center gap-2 px-3.5 py-3 text-sm font-semibold border-b-2 transition shrink-0">
                         <span>5. Bitácora</span>
@@ -284,8 +308,11 @@
         <!-- CONTENIDO PRINCIPAL -->
         <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
-            <!-- PESTAÑA 1: ESTUDIANTES Y CONFIGURACIÓN POR NIVEL -->
+            <!-- ===================================================================== -->
+            <!-- PESTAÑA 1: ESTUDIANTES Y CONFIGURACIÓN POR NIVEL                      -->
+            <!-- ===================================================================== -->
             <section id="tab-config" class="tab-panel space-y-5">
+                <!-- Tarjeta Resumen de Ponderación Oficial -->
                 <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
@@ -310,36 +337,44 @@
                             <p class="text-xl font-extrabold text-amber-950 mt-0.5">10%</p>
                             <p class="text-[11px] text-amber-700 mt-0.5">Suma de 3 tareas</p>
                         </div>
-                        <div class="bg-rose-50 border border-rose-100 rounded-xl p-3">
-                            <p class="text-xs text-rose-700 font-semibold">Proyecto del Periodo</p>
+                        <div id="configRubro25Card" class="bg-rose-50 border border-rose-100 rounded-xl p-3">
+                            <p id="configRubro25Title" class="text-xs text-rose-700 font-semibold">Prueba del Periodo</p>
                             <p class="text-xl font-extrabold text-rose-950 mt-0.5">25%</p>
-                            <p class="text-[11px] text-rose-600 mt-0.5">3 etapas e indicadores</p>
+                            <p id="configRubro25Subtitle" class="text-[11px] text-rose-600 mt-0.5">1 prueba por periodo</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- Columna Izquierda: Puntajes máximos por Nivel y Periodo -->
                     <div class="lg:col-span-5 space-y-5">
                         <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
                             <h3 class="text-base font-bold text-slate-800 mb-1">Puntajes Máximos del Nivel</h3>
-                            <p class="text-xs text-slate-500 mb-4">Define los puntos de cada tarea y revisa el estado del proyecto (3 etapas e indicadores) para <strong id="configGradePeriodText">1.º Nivel — I Periodo</strong>. Aplica a todas las secciones de este nivel en la institución actual.</p>
+                            <p class="text-xs text-slate-500 mb-4">Define los puntos totales para <strong id="configGradePeriodText">1.º Nivel — I Periodo</strong>. Aplica a todas las secciones de este nivel en la institución actual.</p>
 
                             <div class="space-y-3.5">
-                                <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 space-y-2.5">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="block text-xs font-bold text-rose-900 uppercase tracking-wide">
-                                            Proyecto del Periodo (Vale 25% • 3 Etapas)
-                                        </span>
-                                        <span class="text-[11px] font-bold bg-rose-100 text-rose-800 px-2 py-0.5 rounded-md">
-                                            Total: <span id="configProjectTotalPts">0</span> pts
-                                        </span>
+                                <!-- Puntaje máximo de la Prueba (Solo cuando NO es Artes Plásticas) -->
+                                <div id="examConfigBox" class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5">
+                                    <label for="examMaxPointsInput" class="block text-xs font-bold text-rose-900 uppercase tracking-wide mb-1">
+                                        Puntos Totales de la Prueba (Vale 25%)
+                                    </label>
+                                    <div class="flex items-center gap-3">
+                                        <input type="number" id="examMaxPointsInput" min="1" max="500" step="1" onchange="updateLevelConfig()" class="w-28 bg-white border border-rose-300 rounded-xl px-3 py-2 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                        <span class="text-xs text-slate-600">puntos en total para este nivel</span>
                                     </div>
-                                    <p class="text-[11px] text-slate-600">
-                                        Cada etapa tiene sus indicadores (escala 1 a 3 pts por indicador). Gestiona las 3 etapas e indicadores en la pestaña <strong>4. Tareas y Proyecto</strong>.
-                                    </p>
-                                    <div id="configProjectStagesSummary" class="grid grid-cols-3 gap-2 text-center"></div>
                                 </div>
 
+                                <!-- Aviso de Proyecto 3 Etapas (Solo cuando es Artes Plásticas) -->
+                                <div id="projectConfigInfoBox" class="hidden bg-purple-50 border border-purple-200 rounded-xl p-3.5 space-y-1">
+                                    <p class="text-xs font-bold text-purple-950 uppercase tracking-wide">
+                                        Proyecto de 3 Etapas (Vale 25%) — Artes Plásticas
+                                    </p>
+                                    <p class="text-xs text-purple-800 leading-relaxed">
+                                        Este centro está configurado para <strong>Artes Plásticas</strong>. En la pestaña <strong>4. Tareas(10%) y Proyecto (25%)</strong> podrás administrar las <strong>3 etapas</strong> y agregar múltiples indicadores con sus respectivos puntos máximos en cada etapa.
+                                    </p>
+                                </div>
+
+                                <!-- Puntajes máximos de las 3 Tareas -->
                                 <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 space-y-2.5">
                                     <p class="text-xs font-bold text-amber-900 uppercase tracking-wide">Puntos de las 3 Tareas (Suman 10%)</p>
                                     <div class="grid grid-cols-3 gap-2">
@@ -359,6 +394,7 @@
                                     <p class="text-[11px] text-amber-800">Total puntos tareas: <strong id="totalTasksMaxDisplay">30</strong> pts (= 10% de la nota)</p>
                                 </div>
 
+                                <!-- Nota mínima de aprobación -->
                                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
                                     <div>
                                         <label for="passingGradeInput" class="block text-xs font-bold text-slate-700">Nota Mínima de Aprobación</label>
@@ -369,6 +405,7 @@
                             </div>
                         </div>
 
+                        <!-- Administración de Sección Actual -->
                         <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5 flex items-center justify-between gap-3">
                             <div>
                                 <h3 class="text-sm font-bold text-slate-800">Sección activa: <span id="activeSectionTitle" class="text-brand-700">1-1</span></h3>
@@ -380,25 +417,25 @@
                         </div>
                     </div>
 
+                    <!-- Columna Derecha: Lista de Estudiantes de la Sección -->
                     <div class="lg:col-span-7 bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5 flex flex-col">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <div>
                                 <h3 class="text-base font-bold text-slate-800">Estudiantes de la Sección <span id="studentsSectionHeader" class="text-brand-700">1-1</span></h3>
                                 <p class="text-xs text-slate-500">Agrega estudiantes individualmente o pega una lista desde Excel.</p>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button onclick="toggleBulkImportModal(true)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-xs transition">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                    </svg>
-                                    Pegar desde Excel
-                                </button>
-                                <button type="button" onclick="exportarListaEstudiantesXLSX()" class="inline-flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-xs transition">
-                                    <span>📊 Exportar Lista (.xlsx)</span>
-                                </button>
-                            </div>
+                            <button onclick="toggleBulkImportModal(true)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-xs transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                Pegar desde Excel
+                            </button>
+                            <button type="button" onclick="exportarListaEstudiantesXLSX()" class="inline-flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-xs transition">
+                                <span>📊 Exportar Lista (.xlsx)</span>
+                            </button>
                         </div>
 
+                        <!-- Formulario agregar un estudiante -->
                         <form onsubmit="addSingleStudent(event)" class="flex flex-col sm:flex-row gap-2 mb-4">
                             <input
                                 type="text"
@@ -412,12 +449,17 @@
                             </button>
                         </form>
 
-                        <div id="studentsListContainer" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden max-h-[440px] overflow-y-auto"></div>
+                        <!-- Lista renderizada -->
+                        <div id="studentsListContainer" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden max-h-[440px] overflow-y-auto">
+                            <!-- Se llena por JS -->
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- PESTAÑA 2: ASISTENCIA DIARIA (5%) -->
+            <!-- ===================================================================== -->
+            <!-- PESTAÑA 2: ASISTENCIA DIARIA (5%)                                     -->
+            <!-- ===================================================================== -->
             <section id="tab-attendance" class="tab-panel hidden space-y-4">
                 <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
@@ -436,25 +478,34 @@
                         </div>
                     </div>
 
+                    <!-- Historial rápido de fechas registradas en este periodo -->
                     <div class="py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
                         <span class="text-xs font-semibold text-slate-500 shrink-0">Días registrados (<span id="attendanceDaysCount">0</span>):</span>
-                        <div id="attendanceDatesChips" class="flex items-center gap-1.5"></div>
+                        <div id="attendanceDatesChips" class="flex items-center gap-1.5">
+                            <!-- Chips de fechas -->
+                        </div>
                     </div>
 
-                    <div id="attendanceListContainer" class="mt-2 divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden"></div>
+                    <!-- Lista de estudiantes para pasar asistencia -->
+                    <div id="attendanceListContainer" class="mt-2 divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+                        <!-- Se llena dinámicamente -->
+                    </div>
                 </div>
             </section>
 
-            <!-- PESTAÑA 3: TRABAJO COTIDIANO POR OBSERVACIONES (60%) -->
+            <!-- ===================================================================== -->
+            <!-- PESTAÑA 3: TRABAJO COTIDIANO POR OBSERVACIONES (60%)                  -->
+            <!-- ===================================================================== -->
             <section id="tab-dailywork" class="tab-panel hidden space-y-4">
+                <!-- Barra superior de gestión de observaciones/indicadores -->
                 <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-slate-800">Trabajo Cotidiano — Observaciones e Indicadores (60%)</h2>
                             <p class="text-xs text-slate-500">Agrega observaciones o indicadores de aprendizaje. Cada criterio evalúa <strong>3 niveles de desempeño</strong> (1 = Inicial, 2 = Intermedio, 3 = Avanzado).</p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <button onclick="toggleNewObservationModal(true)" class="bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs transition">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="toggleNewObservationModal(true)" class="bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs transition shrink-0">
                                 + Nueva Observación / Indicador
                             </button>
                             <button onclick="abrirSelectorCotidianoPDF()" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-900 active:bg-slate-950 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-xs transition">
@@ -463,16 +514,25 @@
                         </div>
                     </div>
 
-                    <div id="observationsSelectorBar" class="mt-4 pt-4 border-t border-slate-100"></div>
+                    <!-- Selector de Observación Activa -->
+                    <div id="observationsSelectorBar" class="mt-4 pt-4 border-t border-slate-100">
+                        <!-- Se llena dinámicamente -->
+                    </div>
                 </div>
 
-                <div id="dailyWorkEvaluationCard" class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5"></div>
+                <!-- Panel de calificación de la observación seleccionada -->
+                <div id="dailyWorkEvaluationCard" class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
+                    <!-- Se llena dinámicamente -->
+                </div>
             </section>
 
-            <!-- PESTAÑA 4: TAREAS (10%) Y PROYECTO DEL PERIODO (25% • 3 ETAPAS) -->
+            <!-- ===================================================================== -->
+            <!-- PESTAÑA 4: TAREAS (10%) Y PRUEBA (25%) / PROYECTO 3 ETAPAS (25%)     -->
+            <!-- ===================================================================== -->
             <section id="tab-tasks_exam" class="tab-panel hidden space-y-5">
                 <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-                    <div class="xl:col-span-5 bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5 h-fit">
+                    <!-- BLOQUE TAREAS (10%) -->
+                    <div class="xl:col-span-6 bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
                             <div>
                                 <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
@@ -486,37 +546,24 @@
                             </div>
                         </div>
 
-                        <div id="tasksListContainer" class="overflow-x-auto"></div>
+                        <div id="tasksListContainer" class="overflow-x-auto">
+                            <!-- Tabla de tareas -->
+                        </div>
                     </div>
 
-                    <div class="xl:col-span-7 bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-                            <div>
-                                <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
-                                    <span class="w-2.5 h-5 bg-rose-500 rounded-full"></span>
-                                    Proyecto del Periodo (25%)
-                                </h2>
-                                <p class="text-xs text-slate-500">Organizado en <strong>3 etapas</strong>. Cada etapa puede contener varios indicadores (escala 1 = Inicial, 2 = Intermedio, 3 = Avanzado).</p>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <span id="lblProjectMaxBadge" class="text-xs bg-rose-50 text-rose-900 border border-rose-200 px-3 py-1.5 rounded-xl font-bold">
-                                    0 pts = 25%
-                                </span>
-                                <button onclick="openNewProjectIndicatorModal()" class="inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs transition">
-                                    + Indicador
-                                </button>
-                            </div>
-                        </div>
-
-                        <div id="projectStagesBar" class="grid grid-cols-3 gap-2"></div>
-                        <div id="projectStageWorkspace" class="space-y-4"></div>
+                    <!-- BLOQUE DERECHO: PRUEBA (MÚSICA / OTRAS) O PROYECTO 3 ETAPAS (ARTES PLÁSTICAS) -->
+                    <div id="rubro25PanelContainer" class="xl:col-span-6 bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
+                        <!-- Se renderiza dinámicamente según asignatura (Prueba vs Proyecto 3 Etapas) -->
                     </div>
                 </div>
             </section>
 
-            <!-- PESTAÑA 5: BITÁCORA DIARIA DOCENTE -->
+            <!-- ===================================================================== -->
+            <!-- PESTAÑA 5: BITÁCORA DIARIA DOCENTE                                    -->
+            <!-- ===================================================================== -->
             <section id="tab-logbook" class="tab-panel hidden space-y-5">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- Columna Izquierda: Formulario Nueva / Editar Entrada de Bitácora -->
                     <div class="lg:col-span-5 bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5 h-fit">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                             <div>
@@ -537,7 +584,9 @@
                                 </div>
                                 <div>
                                     <label for="logbookScopeSelect" class="block text-xs font-bold text-slate-700 mb-1">Grupo / Alcance</label>
-                                    <select id="logbookScopeSelect" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                                    <select id="logbookScopeSelect" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                        <!-- Se llena con la sección activa y opción general -->
+                                    </select>
                                 </div>
                             </div>
 
@@ -554,7 +603,7 @@
 
                             <div>
                                 <label for="logbookTitleInput" class="block text-xs font-bold text-slate-700 mb-1">Título o Tema del Día</label>
-                                <input type="text" id="logbookTitleInput" required placeholder="Ej. Práctica guiada de composición cromática" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <input type="text" id="logbookTitleInput" required placeholder="Ej. Práctica guiada de fracciones y atención individual" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
                             </div>
 
                             <div>
@@ -568,6 +617,7 @@
                         </form>
                     </div>
 
+                    <!-- Columna Derecha: Historial de Bitácora con Filtros y Exportación -->
                     <div class="lg:col-span-7 bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5 flex flex-col">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
                             <div>
@@ -575,791 +625,4 @@
                                 <p class="text-xs text-slate-500">Registros exclusivos de esta institución educativa.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <button onclick="exportLogbookToCSV()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3 py-1.5 rounded-xl shadow-sm transition text-xs sm:text-sm">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                                    </svg>
-                                    Exportar Bitácora (.CSV)
-                                </button>
-                                <button onclick="exportarBitacoraPDF()" class="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold px-3 py-1.5 rounded-xl shadow-sm transition text-xs sm:text-sm">
-                                    <span>📄 Exportar Bitácora (pdf)</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
-                            <select id="logbookFilterCategory" onchange="renderLogbookTab()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700">
-                                <option value="ALL">Todas las categorías</option>
-                                <option value="Desarrollo de Lección">Desarrollo de Lección</option>
-                                <option value="Conducta / Convivencia">Conducta / Convivencia</option>
-                                <option value="Adecuaciones / Seguimiento">Adecuaciones / Seguimiento</option>
-                                <option value="Reunión / Padres">Reunión / Padres de Familia</option>
-                                <option value="Incidencia / Otro">Incidencia / Otro</option>
-                            </select>
-                            <select id="logbookFilterScope" onchange="renderLogbookTab()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700">
-                                <option value="ALL">Todos los grupos</option>
-                                <option value="CURRENT_SECTION">Solo sección activa</option>
-                                <option value="GENERAL">Solo General Institución</option>
-                            </select>
-                            <input type="date" id="logbookFilterDate" onchange="renderLogbookTab()" title="Filtrar por fecha específica" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700">
-                        </div>
-
-                        <div id="logbookEntriesContainer" class="space-y-3 max-h-[540px] overflow-y-auto pr-0.5"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- PESTAÑA 6: SÁBANA FINAL Y REPORTES INDIVIDUALES POR ESTUDIANTE -->
-            <section id="tab-summary" class="tab-panel hidden space-y-5">
-                <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                        <div>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-800">Reportes por Estudiante</h2>
-                            <p class="text-xs text-slate-500">Haz clic en <strong>"Boleta"</strong> junto a cualquier estudiante para ver o imprimir su reporte individual detallado o bien haz clic en <strong>"Exportar Calificaciones (PDF)"</strong> para obtener el registro completo.</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="openFirstStudentReport()" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
-                                </svg>
-                                Ver Boletas Individuales
-                            </button>
-                            <button type="button" onclick="exportarReporteCalificacionesPDF()" class="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-xs transition">
-                                <span>📄 Exportar Calificaciones (PDF)</span>
-                            </button>
-                            <button onclick="exportSectionToCSV()" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
-                                </svg>
-                                Exportar Excel (.CSV)
-                            </button>
-                            <button onclick="exportFullBackupJSON()" class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 7.5h-.75A2.25 2.25 0 004.5 9.75v7.5a2.25 2.25 0 002.25 2.25h7.5a2.25 2.25 0 002.25-2.25v-7.5a2.25 2.25 0 00-2.25-2.25h-.75m0-3l-3-3m0 0l-3 3m3-3v11.25m6-2.25h.75a2.25 2.25 0 012.25 2.25v7.5a2.25 2.25 0 01-2.25 2.25h-7.5a2.25 2.25 0 01-2.25-2.25v-.75"/>
-                                </svg>
-                                Respaldo (.JSON)
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="groupStatsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100"></div>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-800 text-white text-xs uppercase tracking-wider">
-                                    <th class="py-3.5 px-3 font-semibold w-10 text-center">#</th>
-                                    <th class="py-3.5 px-3 font-semibold min-w-[180px]">Estudiante</th>
-                                    <th class="py-3.5 px-3 font-semibold text-center bg-blue-900/50">Asist.<br><span class="text-blue-200 font-normal">(5%)</span></th>
-                                    <th class="py-3.5 px-3 font-semibold text-center bg-indigo-900/50">Cotidiano<br><span class="text-indigo-200 font-normal">(60%)</span></th>
-                                    <th class="py-3.5 px-3 font-semibold text-center bg-amber-900/40">Tareas<br><span class="text-amber-200 font-normal">(10%)</span></th>
-                                    <th class="py-3.5 px-3 font-semibold text-center bg-rose-900/40">Proyecto<br><span class="text-rose-200 font-normal">(25%)</span></th>
-                                    <th class="py-3.5 px-3 font-semibold text-center bg-slate-900">Nota Final<br><span class="text-slate-300 font-normal">(100%)</span></th>
-                                    <th class="py-3.5 px-3 font-semibold text-center">Condición</th>
-                                    <th class="py-3.5 px-3 font-semibold text-center">Reporte</th>
-                                </tr>
-                            </thead>
-                            <tbody id="summaryTableBody" class="divide-y divide-slate-200 text-sm"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-        </main>
-
-        <!-- BARRA DE NAVEGACIÓN INFERIOR PARA MÓVILES / ANDROID (6 PESTAÑAS) -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] z-30">
-            <div class="grid grid-cols-6 h-16">
-                <button onclick="switchTab('config')" data-tab="config" class="nav-tab-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
-                    </svg>
-                    <span>Grupo</span>
-                </button>
-                <button onclick="switchTab('attendance')" data-tab="attendance" class="nav-tab-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    <span>Asist.</span>
-                </button>
-                <button onclick="switchTab('dailywork')" data-tab="dailywork" class="nav-tab-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-                    </svg>
-                    <span>Cotid.</span>
-                </button>
-                <button onclick="switchTab('tasks_exam')" data-tab="tasks_exam" class="nav-tab-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
-                    </svg>
-                    <span>Tar/Proy</span>
-                </button>
-                <button onclick="switchTab('logbook')" data-tab="logbook" class="nav-tab-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
-                    </svg>
-                    <span>Bitácora</span>
-                </button>
-                <button onclick="switchTab('summary')" data-tab="summary" class="nav-tab-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
-                    </svg>
-                    <span>Sábana</span>
-                </button>
-            </div>
-        </nav>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODALES GLOBALES                                                      -->
-    <!-- ===================================================================== -->
-
-    <!-- Modal 1: Crear o Editar Institución Educativa -->
-    <div id="institutionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 id="institutionModalTitle" class="text-lg font-bold text-slate-800">Nueva Institución Educativa</h3>
-                <button onclick="closeInstitutionModal()" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
-            </div>
-            <input type="hidden" id="instEditIdInput" value="">
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Nombre del Centro Educativo *</label>
-                    <input type="text" id="instSchoolInput" placeholder="Ej. Escuela República de Costa Rica" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Nombre del Docente</label>
-                    <input type="text" id="instTeacherInput" placeholder="Ej. Prof. Laura Jiménez" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Asignatura</label>
-                        <input type="text" id="instSubjectInput" placeholder="Ej. Artes Plásticas" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Curso Lectivo</label>
-                        <input type="text" id="instYearInput" placeholder="2026" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
-                    </div>
-                </div>
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-                <button onclick="closeInstitutionModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
-                <button onclick="saveInstitutionForm()" class="px-4 py-2 text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white rounded-xl">Guardar Institución</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 2: Pegado Masivo de Estudiantes desde Excel -->
-    <div id="bulkImportModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-lg font-bold text-slate-800">Importar Lista desde Excel</h3>
-                <button onclick="toggleBulkImportModal(false)" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
-            </div>
-            <p class="text-xs text-slate-600">Copia la columna con los nombres de los estudiantes en Excel y pégala abajo (un estudiante por línea).</p>
-            <textarea id="bulkStudentsTextarea" rows="8" placeholder="Alvarado Méndez Carlos&#10;Brenes Solís María José&#10;Castro Vargas Sebastián&#10;..." class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
-            <div class="flex justify-end gap-2">
-                <button onclick="toggleBulkImportModal(false)" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
-                <button onclick="processBulkStudents()" class="px-4 py-2 text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl">Agregar Estudiantes</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 3B: Nuevo Indicador para Etapa del Proyecto (1, 2 o 3) -->
-    <div id="newProjectIndicatorModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-lg font-bold text-slate-800">Nuevo Indicador del Proyecto</h3>
-                <button onclick="closeNewProjectIndicatorModal()" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
-            </div>
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Etapa del Proyecto</label>
-                    <select id="projIndStageSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-slate-50">
-                        <option value="1">Etapa 1</option>
-                        <option value="2">Etapa 2</option>
-                        <option value="3">Etapa 3</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Indicador / Criterio de Evaluación</label>
-                    <input type="text" id="projIndTitleInput" placeholder="Ej. Presenta bocetos y materiales requeridos para la etapa" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                </div>
-                <div class="bg-rose-50 border border-rose-100 rounded-xl p-3 text-xs text-rose-950 space-y-1">
-                    <p class="font-bold">Escala de desempeño por indicador:</p>
-                    <p>• <strong>Nivel 1 (Inicial - 1 pt):</strong> Cumple con aspectos básicos o requiere apoyo.</p>
-                    <p>• <strong>Nivel 2 (Intermedio - 2 pts):</strong> Desarrolla el indicador con avances parciales.</p>
-                    <p>• <strong>Nivel 3 (Avanzado - 3 pts):</strong> Cumple plenamente el indicador con autonomía.</p>
-                </div>
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-                <button onclick="closeNewProjectIndicatorModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
-                <button onclick="createProjectIndicator()" class="px-4 py-2 text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-xl">Agregar Indicador</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 3: Nueva Observación / Indicador de Trabajo Cotidiano -->
-    <div id="newObservationModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-lg font-bold text-slate-800">Nueva Observación / Indicador</h3>
-                <button onclick="toggleNewObservationModal(false)" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
-            </div>
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Indicador / Criterio de Evaluación</label>
-                    <input type="text" id="obsTitleInput" placeholder="Ej. Aplica técnicas de color y composición en su obra" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Fecha de Observación</label>
-                    <input type="date" id="obsDateInput" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                </div>
-                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 text-xs text-indigo-900 space-y-1">
-                    <p class="font-bold">Niveles de desempeño incluidos automáticamente:</p>
-                    <p>• <strong>Nivel 1 (Inicial - 1 pt):</strong> Cita o identifica aspectos básicos con apoyo.</p>
-                    <p>• <strong>Nivel 2 (Intermedio - 2 pts):</strong> Caracteriza o aplica el procedimiento parcialmente.</p>
-                    <p>• <strong>Nivel 3 (Avanzado - 3 pts):</strong> Domina y aplica el indicador con autonomía.</p>
-                </div>
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-                <button onclick="toggleNewObservationModal(false)" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
-                <button onclick="createObservation()" class="px-4 py-2 text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl">Crear Observación</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 4: Nueva Sección -->
-    <div id="addSectionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-base font-bold text-slate-800">Nueva Sección para <span id="modalNewSecGrade">1.º</span></h3>
-                <button onclick="closeAddSectionModal()" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
-            </div>
-            <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de la Sección</label>
-                <input type="text" id="newSectionNameInput" placeholder="Ej. 4-2 o 4-A" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
-            </div>
-            <div class="flex justify-end gap-2">
-                <button onclick="closeAddSectionModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
-                <button onclick="confirmAddSection()" class="px-4 py-2 text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white rounded-xl">Crear Sección</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 5: Reporte / Boleta Individual de Calificaciones del Estudiante -->
-    <div id="studentReportModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4">
-        <div id="studentReportModalCard" class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[94vh] flex flex-col overflow-hidden">
-            <div class="no-print bg-slate-100 border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
-                    <button onclick="navigateStudentReport(-1)" title="Estudiante anterior" class="px-2.5 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-700">
-                        ← Anterior
-                    </button>
-                    <select id="reportStudentSelector" onchange="openStudentReport(this.value)" class="bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 max-w-[180px] sm:max-w-[240px]">
-                    </select>
-                    <button onclick="navigateStudentReport(1)" title="Siguiente estudiante" class="px-2.5 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-700">
-                        Siguiente →
-                    </button>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/>
-                        </svg>
-                        Imprimir / PDF
-                    </button>
-                    <button onclick="closeStudentReport()" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold rounded-xl">
-                        Cerrar
-                    </button>
-                </div>
-            </div>
-
-            <div id="studentReportPrintArea" class="p-5 sm:p-7 overflow-y-auto space-y-5 text-slate-900"></div>
-        </div>
-    </div>
-
-    <!-- Modal 6: Confirmación Personalizada -->
-    <div id="confirmDialogModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4">
-            <h3 id="confirmDialogTitle" class="text-base font-bold text-slate-800">Confirmar acción</h3>
-            <p id="confirmDialogMessage" class="text-sm text-slate-600">¿Deseas continuar?</p>
-            <div class="flex justify-end gap-2 pt-2">
-                <button onclick="resolveCustomConfirm(false)" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
-                <button onclick="resolveCustomConfirm(true)" class="px-4 py-2 text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-xl">Confirmar</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="toastContainer" class="no-print fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- ===================================================================== -->
-    <!-- LÓGICA DE LA APLICACIÓN (JAVASCRIPT MULTI-INSTITUCIONAL + PROYECTO)   -->
-    <!-- ===================================================================== -->
-    <script>
-        const STORAGE_KEY = 'registro_artes_plasticas_multi_v2';
-        const LEGACY_STORAGE_KEY = 'registro_primaria_cr_v1';
-
-        const PROJECT_STAGE_NAMES = {
-            1: 'Etapa 1',
-            2: 'Etapa 2',
-            3: 'Etapa 3'
-        };
-
-        function getTodayISO() {
-            const now = new Date();
-            const offset = now.getTimezoneOffset();
-            const local = new Date(now.getTime() - (offset * 60 * 1000));
-            return local.toISOString().split('T')[0];
-        }
-
-        function createEmptyInstitutionData(schoolName, teacherName, subjectName, yearStr) {
-            const defaultSections = {
-                '1': [{ id: 'sec_1_1_' + Date.now(), name: '1-1', students: [] }],
-                '2': [{ id: 'sec_2_1_' + Date.now(), name: '2-1', students: [] }],
-                '3': [{ id: 'sec_3_1_' + Date.now(), name: '3-1', students: [] }],
-                '4': [{ id: 'sec_4_1_' + Date.now(), name: '4-1', students: [] }],
-                '5': [{ id: 'sec_5_1_' + Date.now(), name: '5-1', students: [] }],
-                '6': [{ id: 'sec_6_1_' + Date.now(), name: '6-1', students: [] }]
-            };
-
-            const levelConfigs = {};
-            ['1', '2', '3', '4', '5', '6'].forEach(g => {
-                levelConfigs[g] = {
-                    P1: { task1Max: 10, task2Max: 10, task3Max: 10 },
-                    P2: { task1Max: 10, task2Max: 10, task3Max: 10 }
-                };
-            });
-
-            return {
-                id: 'inst_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
-                school: schoolName || 'Centro Educativo Primaria',
-                teacher: teacherName || 'Docente de Aula',
-                subject: subjectName || 'Artes Plásticas',
-                year: yearStr || new Date().getFullYear().toString(),
-                passingGrade: 65,
-                ui: {
-                    activeGrade: '1',
-                    activeSectionId: defaultSections['1'][0].id,
-                    activePeriod: 'P1',
-                    activeTab: 'config',
-                    activeAttendanceDate: getTodayISO(),
-                    activeObservationId: {},
-                    activeProjectStage: 1
-                },
-                sectionsByGrade: defaultSections,
-                levelConfigs: levelConfigs,
-                records: {},
-                logbook: []
-            };
-        }
-
-        function createDefaultMultiState() {
-            const inst1 = createEmptyInstitutionData(
-                'Escuela República de Costa Rica',
-                'Docente de Artes Plásticas',
-                'Artes Plásticas',
-                new Date().getFullYear().toString()
-            );
-
-            const sec1 = inst1.sectionsByGrade['1'][0];
-            sec1.students = [
-                { id: 'st_demo_1', name: 'Araya Solano Valeria', cedula: '' },
-                { id: 'st_demo_2', name: 'Chaves Mora Matías', cedula: '' },
-                { id: 'st_demo_3', name: 'Gómez Ulate Lucía', cedula: '' }
-            ];
-            inst1.records[`${sec1.id}_P1`] = {
-                attendance: {},
-                observations: [
-                    {
-                        id: 'obs_demo_1',
-                        title: 'Explora líneas, formas y colores primarios en composiciones sencillas',
-                        date: getTodayISO(),
-                        scores: { 'st_demo_1': 3, 'st_demo_2': 2, 'st_demo_3': 3 }
-                    }
-                ],
-                tasks: {
-                    'st_demo_1': { t1: 10, t2: 9, t3: 10 },
-                    'st_demo_2': { t1: 8, t2: 8, t3: 9 },
-                    'st_demo_3': { t1: 10, t2: 10, t3: 9 }
-                },
-                projectStages: {
-                    1: [
-                        { id: 'pind_demo_1', title: 'Define idea, boceto y materiales de la etapa inicial', scores: { 'st_demo_1': 3, 'st_demo_2': 2, 'st_demo_3': 3 } }
-                    ],
-                    2: [
-                        { id: 'pind_demo_2', title: 'Elabora y desarrolla la obra según lo planificado', scores: { 'st_demo_1': 3, 'st_demo_2': 2, 'st_demo_3': 2 } }
-                    ],
-                    3: [
-                        { id: 'pind_demo_3', title: 'Concluye y presenta su creación artística con limpieza', scores: { 'st_demo_1': 2, 'st_demo_2': 2, 'st_demo_3': 3 } }
-                    ]
-                },
-                reportNotes: {}
-            };
-            inst1.logbook = [
-                {
-                    id: 'log_demo_1',
-                    date: getTodayISO(),
-                    scopeId: sec1.id,
-                    scopeLabel: `${sec1.name} (1.º Nivel)`,
-                    category: 'Desarrollo de Lección',
-                    title: 'Exploración de color y forma en el aula',
-                    notes: 'El grupo trabajó con entusiasmo en la etapa inicial del proyecto.'
-                }
-            ];
-
-            return {
-                version: 2,
-                activeInstitutionId: null,
-                institutions: [inst1]
-            };
-        }
-
-        let multiState = loadMultiState();
-        let confirmCallback = null;
-        let currentReportStudentId = null;
-
-        function loadMultiState() {
-            try {
-                const rawV2 = localStorage.getItem(STORAGE_KEY);
-                if (rawV2) {
-                    const parsed = JSON.parse(rawV2);
-                    if (parsed && Array.isArray(parsed.institutions) && parsed.institutions.length > 0) {
-                        return parsed;
-                    }
-                }
-
-                const rawV1 = localStorage.getItem(LEGACY_STORAGE_KEY);
-                if (rawV1) {
-                    const old = JSON.parse(rawV1);
-                    if (old && old.sectionsByGrade && old.levelConfigs) {
-                        const migratedInst = {
-                            id: 'inst_migrated_' + Date.now(),
-                            school: old.institution?.school || 'Centro Educativo Primaria',
-                            teacher: old.institution?.teacher || 'Docente de Aula',
-                            subject: old.institution?.subject || 'Artes Plásticas',
-                            year: old.institution?.year || new Date().getFullYear().toString(),
-                            passingGrade: old.passingGrade || 65,
-                            ui: old.ui || {
-                                activeGrade: '1',
-                                activeSectionId: old.sectionsByGrade['1']?.[0]?.id || '',
-                                activePeriod: 'P1',
-                                activeTab: 'config',
-                                activeAttendanceDate: getTodayISO(),
-                                activeObservationId: {},
-                                activeProjectStage: 1
-                            },
-                            sectionsByGrade: old.sectionsByGrade,
-                            levelConfigs: old.levelConfigs,
-                            records: old.records || {},
-                            logbook: []
-                        };
-                        const migratedState = {
-                            version: 2,
-                            activeInstitutionId: null,
-                            institutions: [migratedInst]
-                        };
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(migratedState));
-                        return migratedState;
-                    }
-                }
-
-                return createDefaultMultiState();
-            } catch (e) {
-                console.error('Error al cargar estado:', e);
-                return createDefaultMultiState();
-            }
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(multiState));
-                const ind = document.getElementById('saveIndicator');
-                if (ind) {
-                    ind.classList.remove('hidden');
-                    ind.classList.add('lg:inline-flex');
-                }
-            } catch (e) {
-                showToast('Error al guardar en memoria local', 'error');
-            }
-        }
-
-        // =====================================================================
-        // HELPERS DE INSTITUCIÓN ACTIVA Y CONTEXTO
-        // =====================================================================
-
-        function getActiveInstitutionId() {
-            return multiState.activeInstitutionId;
-        }
-
-        function getActiveInstitution() {
-            if (!multiState.activeInstitutionId) return null;
-            return multiState.institutions.find(i => i.id === multiState.activeInstitutionId) || null;
-        }
-
-        function getActiveGrade() {
-            const inst = getActiveInstitution();
-            return inst ? inst.ui.activeGrade : '1';
-        }
-
-        function getActivePeriod() {
-            const inst = getActiveInstitution();
-            return inst ? inst.ui.activePeriod : 'P1';
-        }
-
-        function getSectionsForCurrentGrade() {
-            const inst = getActiveInstitution();
-            if (!inst) return [];
-            const g = getActiveGrade();
-            if (!inst.sectionsByGrade[g]) inst.sectionsByGrade[g] = [];
-            return inst.sectionsByGrade[g];
-        }
-
-        function getActiveSection() {
-            const inst = getActiveInstitution();
-            if (!inst) return null;
-            const list = getSectionsForCurrentGrade();
-            let sec = list.find(s => s.id === inst.ui.activeSectionId);
-            if (!sec && list.length > 0) {
-                sec = list[0];
-                inst.ui.activeSectionId = sec.id;
-            }
-            return sec;
-        }
-
-        function getActiveLevelConfig() {
-            const inst = getActiveInstitution();
-            const g = getActiveGrade();
-            const p = getActivePeriod();
-            if (!inst.levelConfigs[g]) {
-                inst.levelConfigs[g] = {
-                    P1: { task1Max: 10, task2Max: 10, task3Max: 10 },
-                    P2: { task1Max: 10, task2Max: 10, task3Max: 10 }
-                };
-            }
-            return inst.levelConfigs[g][p];
-        }
-
-        function getActiveRecordKey() {
-            const sec = getActiveSection();
-            return `${sec ? sec.id : 'none'}_${getActivePeriod()}`;
-        }
-
-        function getActiveRecord() {
-            const inst = getActiveInstitution();
-            const key = getActiveRecordKey();
-            if (!inst.records[key]) {
-                inst.records[key] = {
-                    attendance: {},
-                    observations: [],
-                    tasks: {},
-                    projectStages: { 1: [], 2: [], 3: [] },
-                    reportNotes: {}
-                };
-            }
-            const rec = inst.records[key];
-            if (!rec.reportNotes) rec.reportNotes = {};
-            if (!rec.projectStages) {
-                rec.projectStages = { 1: [], 2: [], 3: [] };
-            }
-            [1, 2, 3].forEach(stNum => {
-                if (!Array.isArray(rec.projectStages[stNum])) {
-                    rec.projectStages[stNum] = [];
-                }
-            });
-            return rec;
-        }
-
-        // =====================================================================
-        // PANTALLA INICIAL DE BIENVENIDA Y GESTIÓN DE INSTITUCIONES
-        // =====================================================================
-
-        function renderWelcomeScreen() {
-            document.getElementById('welcomeScreen').classList.remove('hidden');
-            document.getElementById('workspaceScreen').classList.add('hidden');
-
-            const grid = document.getElementById('institutionsGrid');
-            if (!multiState.institutions || multiState.institutions.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
-                        <p class="text-base font-bold text-slate-800">Aún no has registrado ninguna institución</p>
-                        <p class="text-xs text-slate-500">Presiona el botón <strong>"Agregar Nueva Institución"</strong> para crear tu primer centro educativo.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = multiState.institutions.map(inst => {
-                let totalSections = 0;
-                let totalStudents = 0;
-                Object.values(inst.sectionsByGrade || {}).forEach(secArr => {
-                    totalSections += secArr.length;
-                    secArr.forEach(s => {
-                        totalStudents += (s.students ? s.students.length : 0);
-                    });
-                });
-                const logCount = Array.isArray(inst.logbook) ? inst.logbook.length : 0;
-
-                return `
-                    <div class="bg-white rounded-2xl shadow-xs border border-slate-200 hover:border-brand-400 transition flex flex-col justify-between overflow-hidden group">
-                        <div class="p-5 space-y-3">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="bg-brand-50 text-brand-700 p-2.5 rounded-xl shrink-0">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                                    </svg>
-                                </div>
-                                <div class="flex items-center gap-1">
-                                    <button onclick="openInstitutionFormModal('${inst.id}')" title="Editar datos de la institución" class="text-slate-400 hover:text-brand-600 p-1.5 rounded-lg hover:bg-slate-100 transition">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
-                                        </svg>
-                                    </button>
-                                    <button onclick="deleteInstitution('${inst.id}')" title="Eliminar institución" class="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">
-                                    Curso Lectivo ${escapeHTML(inst.year)}
-                                </span>
-                                <h3 class="text-lg font-extrabold text-slate-900 mt-1.5 leading-snug">
-                                    ${escapeHTML(inst.school)}
-                                </h3>
-                                <p class="text-xs text-slate-600 mt-1">
-                                    <strong>Docente:</strong> ${escapeHTML(inst.teacher)}
-                                </p>
-                                <p class="text-xs text-slate-600">
-                                    <strong>Asignatura:</strong> ${escapeHTML(inst.subject)}
-                                </p>
-                            </div>
-
-                            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
-                                <div class="bg-slate-50 rounded-xl p-2">
-                                    <p class="text-sm font-extrabold text-slate-800">${totalSections}</p>
-                                    <p class="text-[10px] text-slate-500 font-semibold">Secciones</p>
-                                </div>
-                                <div class="bg-slate-50 rounded-xl p-2">
-                                    <p class="text-sm font-extrabold text-slate-800">${totalStudents}</p>
-                                    <p class="text-[10px] text-slate-500 font-semibold">Estudiantes</p>
-                                </div>
-                                <div class="bg-slate-50 rounded-xl p-2">
-                                    <p class="text-sm font-extrabold text-slate-800">${logCount}</p>
-                                    <p class="text-[10px] text-slate-500 font-semibold">Bitácoras</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="px-5 pb-5">
-                            <button onclick="enterInstitution('${inst.id}')" class="w-full bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-xs flex items-center justify-center gap-2 transition">
-                                <span>Ingresar a Calificar</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function enterInstitution(instId) {
-            const inst = multiState.institutions.find(i => i.id === instId);
-            if (!inst) return;
-            multiState.activeInstitutionId = instId;
-            saveState();
-
-            document.getElementById('welcomeScreen').classList.add('hidden');
-            document.getElementById('workspaceScreen').classList.remove('hidden');
-
-            renderAllSelectors();
-            switchTab(inst.ui.activeTab || 'config');
-        }
-
-        function exitToWelcomeScreen() {
-            multiState.activeInstitutionId = null;
-            saveState();
-            renderWelcomeScreen();
-        }
-
-        function openInstitutionFormModal(instId) {
-            const modal = document.getElementById('institutionModal');
-            const titleEl = document.getElementById('institutionModalTitle');
-            const idInput = document.getElementById('instEditIdInput');
-
-            if (instId) {
-                const inst = multiState.institutions.find(i => i.id === instId);
-                if (!inst) return;
-                titleEl.textContent = 'Editar Datos de Institución';
-                idInput.value = inst.id;
-                document.getElementById('instSchoolInput').value = inst.school || '';
-                document.getElementById('instTeacherInput').value = inst.teacher || '';
-                document.getElementById('instSubjectInput').value = inst.subject || '';
-                document.getElementById('instYearInput').value = inst.year || '';
-            } else {
-                titleEl.textContent = 'Nueva Institución Educativa';
-                idInput.value = '';
-                document.getElementById('instSchoolInput').value = '';
-                document.getElementById('instTeacherInput').value = '';
-                document.getElementById('instSubjectInput').value = 'Artes Plásticas';
-                document.getElementById('instYearInput').value = new Date().getFullYear().toString();
-            }
-            modal.classList.remove('hidden');
-        }
-
-        function closeInstitutionModal() {
-            document.getElementById('institutionModal').classList.add('hidden');
-        }
-
-        function saveInstitutionForm() {
-            const editId = document.getElementById('instEditIdInput').value;
-            const school = document.getElementById('instSchoolInput').value.trim();
-            const teacher = document.getElementById('instTeacherInput').value.trim() || 'Docente de Aula';
-            const subject = document.getElementById('instSubjectInput').value.trim() || 'Artes Plásticas';
-            const year = document.getElementById('instYearInput').value.trim() || new Date().getFullYear().toString();
-
-            if (!school) {
-                showToast('Escribe el nombre del centro educativo', 'error');
-                return;
-            }
-
-            if (editId) {
-                const inst = multiState.institutions.find(i => i.id === editId);
-                if (inst) {
-                    inst.school = school;
-                    inst.teacher = teacher;
-                    inst.subject = subject;
-                    inst.year = year;
-                }
-                saveState();
-                closeInstitutionModal();
-                if (multiState.activeInstitutionId === editId) {
-                    renderAllSelectors();
-                } else {
-                    renderWelcomeScreen();
-                }
-                showToast('Datos de la institución actualizados', 'success');
-            } else {
-                const newInst = createEmptyInstitutionData(school, teacher, subject, year);
-                multiState.institutions.push(newInst);
-                saveState();
-                closeInstitutionModal();
-                renderWelcomeScreen();
-                showToast(`Institución "${school}" creada`, 'success');
-            }
-        }
-
-        function deleteInstitution(instId) {
-            const inst = multiState.institutions.find(i => i.id === instId);
-            if (!inst) return;
-            openCustomConfirm(
-                'Eliminar institución',
-                `¿Estás seguro de eliminar "${inst.school}" con todos sus estudiantes, notas y bitácoras? Esta acción no se puede deshacer.`,
-                () => {
-                    multiState.institutions = multiState.institutions.filter(i => i.id !== instId);
-                    if (multiState.activeInstitutionId === inst
+                                <button onclick="exportLogbookToCSV()" class="inline-flex items-center gap-1.5
